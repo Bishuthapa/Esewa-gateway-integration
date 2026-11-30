@@ -1,7 +1,6 @@
 "use client"
 import { useState } from "react";
 import Image from 'next/image';
-import { redirect } from "next/dist/server/api-utils";
 
 
 
@@ -45,25 +44,15 @@ export default function EsewaPayment() {
             form.action = paymentUrl;
             form.style.display = 'none';
 
-            const addField = (name: string, value: string) => {
+            // Post every field the server returned, under the same name. eSewa needs
+            // all of them, including signed_field_names and signature.
+            for (const [name, value] of Object.entries(params as Record<string, string>)) {
                 const input = document.createElement('input');
                 input.type = 'hidden';
                 input.name = name;
                 input.value = value;
                 form.appendChild(input);
-            };
-
-            addField('amount', params.amount);
-            addField('tax_amount', params.tax_amount);
-            addField('total_amount', params.total_amount);
-            addField('transaction_uuid', params.transaction_uuid);
-            addField('product_code', params.product_code);
-            addField('product_service_charge', params.product_service_charge);
-            addField('product_delivery_charge', params.product_delivery_charge);
-            addField('signed_field_names', params.signed_field_name);
-            addField('signature', params.signature);
-            addField('success_url', params.success_url);
-            addField('failure_url', params.failure_url);
+            }
             document.body.appendChild(form);
             form.submit();
 
