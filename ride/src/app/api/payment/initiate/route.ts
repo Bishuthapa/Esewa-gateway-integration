@@ -22,7 +22,14 @@ export async function POST(req: Request) {
             );
         }
 
-        if (!process.env.ESEWA_BASE_URL || !process.env.ESEWA_MERCHANT_ID || !process.env.NEXT_PUBLIC_APP_URL) {
+        // ESEWA_STATUS_URL is only used after payment, but check it now: without it
+        // the customer could pay and we couldn't confirm it.
+        if (
+            !process.env.ESEWA_BASE_URL ||
+            !process.env.ESEWA_STATUS_URL ||
+            !process.env.ESEWA_MERCHANT_ID ||
+            !process.env.NEXT_PUBLIC_APP_URL
+        ) {
             return NextResponse.json(
                 { error: "Payment configuration missing" },
                 { status: 500 }

@@ -24,7 +24,7 @@ Sandbox login on eSewa's page: eSewa ID `9711111111`, password `Nepal@123`, toke
 2. The browser posts a hidden form with those fields to eSewa.
 3. eSewa redirects to `/success?data=<base64 JSON>` or to `/failure`.
 4. `/success` is a server component. Before showing "paid" it checks:
-   - the **signature** of `data` (it really came from eSewa),
+   - the **signature** of `data`, which must cover every field the page relies on, `status` included,
    - that it matches a **pending order** this server created, for the same amount,
    - eSewa's **status API** says `COMPLETE`.
 

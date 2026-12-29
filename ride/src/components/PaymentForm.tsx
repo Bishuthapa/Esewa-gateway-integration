@@ -60,10 +60,9 @@ export default function EsewaPayment() {
             
 
         }
-        catch (err: any) {
+        catch (err) {
             console.error('Payment Error : ', err);
-            setError(err.message || 'Payment initiation failed');
-            console.log("this is the error data:", err);
+            setError(err instanceof Error ? err.message : 'Payment initiation failed');
             setIsSubmitting(false);
         }
     };
@@ -113,6 +112,7 @@ export default function EsewaPayment() {
 
                         />
                     </div>
+                    {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
                     <button
                         type="submit"
                         disabled={isSubmitting}
